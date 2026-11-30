@@ -1,0 +1,55 @@
+{
+  "recipe": "9_scratch_mitb2_v2",
+  "height": 128,
+  "width": 800,
+  "defects": [
+    "defect_a",
+    "defect_b",
+    "defect_c",
+    "defect_d"
+  ],
+  "weights": {
+    "scratch": 0.15,
+    "mit_b2_fullres": 0.5,
+    "v2": 0.35
+  },
+  "thresholds": [
+    0.4,
+    0.4,
+    0.45,
+    0.5
+  ],
+  "areas": [
+    96,
+    128,
+    192,
+    256
+  ],
+  "gates": [
+    0.03,
+    0.0,
+    0.02,
+    0.0
+  ],
+  "use_tta": true,
+  "artifact_root": "deveshacharya-indian-institute-of-technology-madras/22f3001402-t32026/",
+  "artifacts": {
+    "scratch": "optimized-scratch-calibrated-inference:v0",
+    "mit_b2_fullres": "shared-mit_b2_fullres-inference:v0",
+    "v2": "fullres-resnet34-v2:v0"
+  },
+  "profiles": {
+    "scratch": {
+      "profile": "scratch",
+      "tta_vflip": false
+    },
+    "mit_b2_fullres": {
+      "profile": "mit_b2_fullres",
+      "tta_vflip": true
+    },
+    "v2": {
+      "profile": "v2",
+      "tta_vflip": false
+    }
+  }
+}

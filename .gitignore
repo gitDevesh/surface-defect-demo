@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+.model_cache/
+*.pth
+*.pt
+*.safetensors
+wandb/
