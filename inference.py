@@ -19,7 +19,7 @@ def preprocess(image):
     image = ImageOps.exif_transpose(image)
     width, height = image.size
     if width * SETTINGS['height'] != height * SETTINGS['width']:
-        raise ValueError('Use a surface strip with an 800:128 aspect ratio, such as 800×128 or 1600×256.')
+        raise ValueError('Use a surface strip 128 pixels high × 800 pixels wide (H × W), or a proportional size such as 256 high × 1600 wide.')
     gray = image.convert('L')
     if gray.size != (SETTINGS['width'], SETTINGS['height']):
         gray = gray.resize((SETTINGS['width'], SETTINGS['height']), Image.Resampling.BILINEAR)
