@@ -95,8 +95,8 @@ if image is not None:
                 st.image(overlay, caption='Predicted defect overlay', use_container_width=True)
                 st.dataframe(rows, hide_index=True, use_container_width=True)
                 st.caption(f'Completed in {time.perf_counter() - started:.1f} seconds, including any first-request downloads.')
-                st.download_button('Download overlay', png_bytes(overlay), 'defect_overlay.png', 'image/png')
-                st.download_button('Download four binary masks', mask_archive(masks), 'defect_masks.zip', 'application/zip')
+                st.download_button('Download overlay', png_bytes(overlay), 'defect_overlay.png', 'image/png', on_click='ignore')
+                st.download_button('Download four binary masks', mask_archive(masks), 'defect_masks.zip', 'application/zip', on_click='ignore')
             except Exception:
                 logging.exception('Surface-defect prediction failed')
                 st.error('Prediction could not complete. The app owner should check Streamlit logs for checkpoint access, dependencies or memory limits.')

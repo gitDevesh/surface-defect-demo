@@ -48,3 +48,9 @@ No training, validation split, calibration search, model selection or competitio
 - `requirements.txt`: CPU runtime dependencies.
 
 Checkpoints are fetched only from the owner's trusted W&B project. The app does not accept uploaded PyTorch checkpoints.
+
+## Deployment verification
+
+Public app: https://dlgenai-devesh-surface-defects.streamlit.app/
+
+On 30 November 2026, the cloud app loaded all three pinned artifacts with strict state-dict validation and completed CPU inference on the built-in synthetic 800 × 128 strip. The first request took 37 seconds including checkpoint downloads. This verifies execution and hosting fit for that request; it is not an accuracy measurement or a same-image GPU/CPU parity test. Runtime dependency versions are pinned to the successful build (with the host's PyArrow 24 compatibility fix).
