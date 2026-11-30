@@ -54,7 +54,7 @@ st.title('Industrial Surface Defect Segmentation')
 st.write('Upload a surface strip to view predicted regions for four defect types.')
 st.caption('DLGenAI project · Devesh Acharya · 22f3001402')
 st.markdown('🔴 **defect_a**　🟢 **defect_b**　🔵 **defect_c**　🟠 **defect_d**')
-st.info('Use an 800 × 128 image or the same aspect ratio. Predictions run on CPU; the first request also downloads model weights.')
+st.info('Use an image 128 pixels high × 800 pixels wide (H × W), or the same aspect ratio. Predictions run on CPU; the first request also downloads model weights.')
 with st.expander('Model and prediction settings'):
     st.write('Saved ensemble: Scratch U-Net 15%, full-resolution MiT-B2 U-Net 50%, full-resolution ResNet34 U-Net 35%.')
     st.write('Uses the notebook’s preprocessing, model-specific TTA, presence gates and connected-component filtering. No training or calibration runs here.')
@@ -81,7 +81,7 @@ if image is not None:
     except ValueError as error:
         st.error(str(error))
         st.stop()
-    st.image(gray, caption='Input at model resolution: 800 × 128', use_container_width=True)
+    st.image(gray, caption='Input at model resolution: 128 high × 800 wide (H × W)', use_container_width=True)
     if st.button('Predict defects', type='primary'):
         lock = inference_lock()
         if not lock.acquire(blocking=False):
